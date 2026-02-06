@@ -1,0 +1,23 @@
+<h2>Formulario de Registro</h2>
+<form [formGroup]="registroForm">
+  <!-- Email -->
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+    <div *ngIf="email?.invalid && email?.touched">
+      <div *ngIf="email?.hasError('required')">Email requerido</div>
+      <div *ngIf="email?.hasError('email')">Formato inválido</div>
+    </div>
+  </div>
+  <!-- Password -->
+  <div>
+    <label>Password:</label>
+    <input type="password" formControlName="password">
+    <div *ngIf="password?.invalid && password?.touched">
+      <div *ngIf="password?.hasError('required')">Password requerido</div>
+      <div *ngIf="password?.hasError('minlength')">Mínimo 6 caracteres</div>
+    </div>
+  </div>
+  <!-- Botón -->
+  <button [disabled]="!registroForm.valid">Registrar</button>
+</form>

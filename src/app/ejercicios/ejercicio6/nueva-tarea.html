@@ -1,0 +1,86 @@
+<main>
+    <form class="formulario" aria-labelledby="tituloForm" [formGroup]="tareaForm" (ngSubmit)="onSubmit()">
+        <h1 id="tituloForm" class="tituloFormulario">Crear nueva tarea</h1>
+        <div class="formularioTareasGrupo">
+            <label for="nombreTarea">Nombre de la tarea</label>
+            <input type="text" id="nombreTarea" formControlName="nombreTarea" required
+                placeholder="Escriba el nombre de la tarea" aria-required="true"
+                [class.error]="nombreTarea?.invalid && (nombreTarea?.touched || nombreTarea?.dirty)">
+            <div class="error-message" *ngIf="nombreTarea?.invalid && (nombreTarea?.touched || nombreTarea?.dirty)">
+                <span *ngIf="nombreTarea?.hasError('required')">El nombre es obligatorio</span>
+                <span *ngIf="nombreTarea?.hasError('minlength')">Mínimo 3 caracteres</span>
+            </div>
+        </div>
+        <div class="formularioTareasGrupo">
+            <label for="fechaInicio">Indique la fecha de inicio</label>
+            <input type="date" id="fechaInicio" formControlName="fechaInicio" required aria-required="true"
+                [class.error]="fechaInicio?.invalid && (fechaInicio?.touched || fechaInicio?.dirty)">
+            <div class="error-message" *ngIf="fechaInicio?.invalid && (fechaInicio?.touched || fechaInicio?.dirty)">
+                La fecha de inicio es obligatoria
+            </div>
+        </div>
+        <div class="formularioTareasGrupo">
+            <label for="fechaFin">Indique la fecha de finalización</label>
+            <input type="date" id="fechaFin" formControlName="fechaFin" required aria-required="true"
+                [class.error]="fechaFin?.invalid && (fechaFin?.touched || fechaFin?.dirty)">
+            <div class="error-message" *ngIf="fechaFin?.invalid && (fechaFin?.touched || fechaFin?.dirty)">
+                La fecha de fin es obligatoria
+            </div>
+            <div class="error-message" *ngIf="fechaError && fechaInicio?.valid && fechaFin?.valid">
+                {{ fechaError }}
+            </div>
+        </div>
+        <div class="formularioTareasGrupo">
+            <label>Prioridad</label>
+            <div class="opcionesPrioridad">
+                <label class="opcionesPrioridad prioridadBaja">
+                    <input type="checkbox" name="prioridad" value="baja" required
+                        [checked]="prioridad?.value === 'baja'"
+                        (change)="onPrioridadChange('baja')">
+                    Baja
+                </label>
+                <label class="opcionesPrioridad prioridadMedia">
+                    <input type="checkbox" name="prioridad" value="media" required
+                        [checked]="prioridad?.value === 'media'"
+                        (change)="onPrioridadChange('media')">
+                    Media
+                </label>
+                <label class="opcionesPrioridad prioridadAlta">
+                    <input type="checkbox" name="prioridad" value="alta" required
+                        [checked]="prioridad?.value === 'alta'"
+                        (change)="onPrioridadChange('alta')">
+                    Alta
+                </label>
+            </div>
+            <div class="error-message" *ngIf="prioridad?.invalid && (prioridad?.touched || prioridad?.dirty)">
+                Seleccione una prioridad
+            </div>
+        </div>
+        <div class="formularioTareasGrupo">
+            <label for="estado">Indique el estado</label>
+            <select id="estado" formControlName="estado" required aria-required="true"
+                [class.error]="estado?.invalid && (estado?.touched || estado?.dirty)">
+                <option value="">Selecciona el estado</option>
+                <option value="estadoPorEmpezar">Por empezar</option>
+                <option value="estadoEmpezado">Empezado</option>
+                <option value="estadoCompletada">Completada</option>
+            </select>
+            <div class="error-message" *ngIf="estado?.invalid && (estado?.touched || estado?.dirty)">
+                Seleccione un estado
+            </div>
+        </div>
+        <div class="formularioTareasGrupo">
+            <label for="descripcion">Descripción de la tarea</label>
+            <textarea id="descripcion" formControlName="descripcion"
+                placeholder="Describa los detalles de la tarea"></textarea>
+        </div>
+        <div>
+            <button type="submit" class="botonCrearTarea" [disabled]="!tareaForm.valid || fechaError">
+                Crear tarea
+            </button>
+            <button type="button" class="botonLimpiar" (click)="onReset()">
+                Limpiar Formulario
+            </button>
+        </div>
+    </form>
+</main>

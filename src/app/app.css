@@ -1,0 +1,42 @@
+/* Menú de navegación interactivo */
+.menu-navegacion {
+	background: #222;
+	padding: 0.5rem 0;
+	margin-bottom: 2rem;
+}
+.menu-navegacion ul {
+	display: flex;
+	gap: 1rem;
+	list-style: none;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+}
+.menu-navegacion li {
+	transition: background 0.2s;
+	border-radius: 5px;
+}
+.menu-navegacion li a {
+	color: #fff;
+	text-decoration: none;
+	padding: 0.5rem 1.2rem;
+	display: block;
+	font-weight: 500;
+	font-size: 1.1rem;
+}
+.menu-navegacion li.activo,
+.menu-navegacion li:hover {
+	background: #1976d2;
+}
+.menu-navegacion li.activo a {
+	color: #fff;
+	font-weight: bold;
+}
+.contenido-principal {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 2rem;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}

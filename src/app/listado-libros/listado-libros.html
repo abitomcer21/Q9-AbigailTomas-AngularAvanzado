@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>Listado de Libros</h1>
+  
+  <p class="instruccion">Haz clic en el título de cualquier libro para ver sus detalles</p>
+
+  <!-- Listado de libros -->
+  <div class="libros-lista">
+    <div *ngFor="let libro of libros" class="libro-item">
+      <div class="libro-cabecera">
+        <h3 class="titulo-clicable" (click)="seleccionarLibro(libro)">
+          {{ libro.titulo }}
+        </h3>
+        <span class="libro-autor">{{ libro.autor }}</span>
+      </div>
+      
+      <div class="libro-info">
+        <span>{{ libro.anoPublicacion }}</span>
+        <span>{{ libro.paginasTotales }} páginas</span>
+        <span>{{ libro.editorial }}</span>
+      </div>
+      
+      <p class="libro-descripcion">{{ libro.descripcion | slice:0:100 }}...</p>
+    </div>
+  </div>
+
+  <!-- Componente hijo-->
+  <app-modal-libro 
+    *ngIf="mostrarModal"
+    [libro]="libroSeleccionado"
+    (cerrarModal)="cerrarModal()">
+  </app-modal-libro>
+</div>

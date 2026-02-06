@@ -1,0 +1,75 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #2c3e50;
+  text-align: center;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.instruccion {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.libros-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.libro-item {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #3498db;
+  transition: transform 0.3s;
+}
+
+.libro-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.libro-cabecera {
+  margin-bottom: 10px;
+}
+
+.titulo-clicable {
+  color: #2980b9;
+  margin: 0 0 5px 0;
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+.titulo-clicable:hover {
+  color: #1c5986;
+  text-decoration: underline;
+}
+
+.libro-autor {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.libro-info {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.libro-descripcion {
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
